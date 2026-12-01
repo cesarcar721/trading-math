@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice · Trading Math</title>
+<meta name="description" content="Timed drills for futures P&L, position sizing, mental math and probability. Free, no sign-up.">
+<meta property="og:title" content="Trading Math · practice drills">
+<style>
+:root{--line:#e3e6ea;--line-2:#cfd4da;--ink:#0f1720;--muted:#5b6672;--dim:#8a939d;--accent:#0b2545;--accent-2:#1d4e89;--up:#1a7f4b;--down:#b42318;--band:#e6ebf2;--panel-2:#f5f6f8;
+--sans:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.top{background:var(--accent);color:#fff}.top .in{max-width:860px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fff;font-weight:600;letter-spacing:.02em;text-decoration:none}.brand span{color:#b8c4d6;font-weight:400}
+nav a{color:#b8c4d6;font-size:14px;margin-left:24px;padding:18px 0;border-bottom:2px solid transparent;text-decoration:none}nav a:hover{color:#fff}nav a[aria-current=page]{color:#fff;border-bottom-color:#fff}
+.top .in{max-width:980px}.lessons{font-size:13.5px;color:var(--muted);margin-top:10px}.lessons a{color:var(--accent-2);text-decoration:none}
+.foot{color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding:22px}.foot .in{max-width:860px;margin:0 auto}
+@media(max-width:520px){nav a{margin-left:14px;font-size:13px}.brand span{display:none}}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 60px}
+h1{font:400 30px/1.2 var(--serif);color:var(--accent);margin:28px 0 4px}h2{font:400 20px var(--serif);color:var(--accent);margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.sub{color:var(--muted);margin:0}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.mode{border:1px solid var(--line-2);border-radius:3px;padding:12px 14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mode b{display:block;color:var(--accent);font-size:15px}.mode span{font-size:12.5px;color:var(--muted)}
+.mode.on{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);background:var(--panel-2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:500 14px var(--sans);color:var(--accent);background:#fff;border:1px solid var(--line-2);border-radius:3px;padding:9px 16px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn:hover{border-color:var(--accent)}
+select{font:14px var(--sans);border:1px solid var(--line-2);border-radius:3px;padding:8px 10px;background:#fff}
+.stage{border-top:2px solid var(--accent);margin-top:20px;padding-top:18px}
+.hud{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.hud b{color:var(--ink);font-size:18px}
+.timer{height:4px;background:var(--band);margin:10px 0 22px}.timer i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+.q{font:400 30px/1.3 var(--serif);color:var(--accent);min-height:84px}
+.hint{color:var(--dim);font-size:13px;margin:4px 0 14px}
+.ans{display:flex;gap:10px}.ans input{flex:1;font:500 26px var(--sans);padding:10px 12px;border:1px solid var(--line-2);border-radius:3px;font-variant-numeric:tabular-nums}
+.ans input:focus{outline:3px solid var(--band);border-color:var(--accent-2)}
+.fb{min-height:46px;margin-top:12px;font-size:14px}.fb.ok{color:var(--up)}.fb.no{color:var(--down)}
+.fb .why{display:block;color:var(--muted);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+.stat{padding:12px 12px 12px 0;border-right:1px solid var(--line)}.stat+.stat{padding-left:12px}.stat:last-child{border-right:0}
+.stat .l{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.stat .v{font-size:24px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tw{overflow-x:auto;border-top:2px solid var(--accent)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}td.n,th.n{text-align:right}
+.miss li{margin-bottom:6px}.miss .a{color:var(--up);font-weight:600}
+.note{color:var(--dim);font-size:12.5px}.empty{color:var(--dim);text-align:center;padding:18px 0}
+svg .grid{stroke:var(--line)}svg .ax{font:11px var(--sans);fill:var(--dim)}svg .ln{fill:none;stroke:var(--accent);stroke-width:2}svg .pt{fill:var(--accent)}
+[hidden]{display:none!important}
+@media(max-width:640px){.modes{grid-template-columns:1fr 1fr}.q{font-size:24px}.stats{grid-template-columns:1fr 1fr}.stat{border-right:0!important;padding-left:0!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="index.html">Trading Math <span>· free practice</span></a>
+<nav><a href="index.html#lessons">Lessons</a><a href="practice.html" aria-current="page">Practice</a><a href="index.html#specs">Contract specs</a></nav></div></header>
+<main class="wrap">
+  <section id="home">
+    <h1>Practice</h1>
+    <p class="sub">Pick a drill and answer as many as you can. Press Enter to submit. Every miss shows the answer and how to get it.</p>
+    <div class="modes" id="modes"></div>
+    <p class="lessons">New to a topic? Read the lesson first: <a href="learn/futures.html">Futures math</a> · <a href="learn/mental-math.html">Mental math</a> · <a href="learn/probability.html">Probability</a></p>
+    <div class="row"><label class="sub">Length <select id="len"><option value="60">60 seconds</option><option value="120">2 minutes</option><option value="0">20 questions (untimed)</option></select></label>
+      <button class="btn primary" id="start">Start</button></div>
+    <h2>Your progress</h2>
+    <div class="stats" id="stats"></div>
+    <div id="chart" style="margin-top:14px"></div>
+    <h2>Recent sessions</h2>
+    <div class="tw"><table id="hist"></table></div>
+    <p class="note">Your scores are saved only in your own browser. Nothing is sent anywhere.</p>
+  </section>
+
+  <section id="play" hidden>
+    <div class="stage">
+      <div class="hud"><span id="h-mode"></span><span>Score <b id="h-score">0</b> · Streak <b id="h-streak">0</b> · <span id="h-left"></span></span></div>
+      <div class="timer"><i id="bar" style="width:100%"></i></div>
+      <div class="q" id="q"></div>
+      <div class="hint" id="hint"></div>
+      <form class="ans" id="af" autocomplete="off"><input id="a" inputmode="decimal" aria-label="Your answer"><button class="btn primary">Enter</button></form>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="row" style="margin-top:6px"><button class="btn" id="skip">Skip</button><button class="btn" id="quit">End session</button></div>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="d-title"></h1>
+    <p class="sub" id="d-sub"></p>
+    <div class="stats" id="d-stats" style="margin-top:16px"></div>
+    <h2>Review your misses</h2>
+    <ol class="miss" id="d-miss"></ol>
+    <div class="row" style="margin-top:18px"><button class="btn primary" id="again">Go again</button><button class="btn" id="home-btn">Back</button></div>
+  </section>
+</main>
+<footer class="foot"><div class="in">Free and independent. Built by Cesar Carachure. Educational only, not investment advice. Contract figures from CME Group specifications.</div></footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const fmt = (n) => Number.isInteger(n) ? n.toLocaleString("en-US") : (+n.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 });
+const KEY = "trading-math-scores-v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
+const save = (h) => { try { localStorage.setItem(KEY, JSON.stringify(h)); } catch (e) {} };
+
+// ---------- question makers: each returns {q, a, hint, why} ----------
+const GEN = {
+  arith() {
+    const t = R(1, 6);
+    if (t === 1) { const a = R(12, 99), b = R(3, 9); return { q: `${a} × ${b}`, a: a * b, why: `${a} × ${b} = ${a * b}` }; }
+    if (t === 2) { const a = R(11, 39), b = R(11, 29); return { q: `${a} × ${b}`, a: a * b, why: `${a} × ${b} = ${a * b}` }; }
+    if (t === 3) { const b = R(3, 12), c = R(12, 60); return { q: `${b * c} ÷ ${b}`, a: c, why: `${b} × ${c} = ${b * c}` }; }
+    if (t === 4) { const p = pick([5, 10, 15, 20, 25, 30, 40, 75]), y = R(4, 40) * 20; return { q: `${p}% of ${y}`, a: p * y / 100, why: `${y} × ${p / 100} = ${fmt(p * y / 100)}` }; }
+    if (t === 5) { const f = pick([0.25, 0.5, 0.75, 1.5, 2.5]), y = R(4, 60) * 4; return { q: `${f} × ${y}`, a: f * y, why: `${f} × ${y} = ${fmt(f * y)}` }; }
+    const a = R(120, 980), b = R(45, 480); return { q: `${a} − ${b}`, a: a - b, why: `${a} − ${b} = ${a - b}` };
+  },
+  pnl() {
+    const C = [["CL", "crude oil", 1000, 0.01, [0.15, 0.25, 0.4, 0.45, 0.6, 0.75, 1.2]], ["NG", "natural gas", 10000, 0.001, [0.015, 0.02, 0.035, 0.05, 0.08]],
+      ["ES", "E-mini S&P", 50, 0.25, [2, 4.5, 6.25, 8, 12.5]], ["MES", "Micro E-mini S&P", 5, 0.25, [4, 10, 15.5, 22]], ["GC", "gold", 100, 0.1, [1.5, 3, 4.2, 8, 12]]];
+    const [sym, name, mult, tick, moves] = pick(C), move = pick(moves), n = R(1, 5), long = Math.random() < 0.5, up = Math.random() < 0.5;
+    const t = R(1, 4);
+    if (t === 1) {
+      const pnl = (up ? 1 : -1) * (long ? 1 : -1) * move * mult * n;
+      return { q: `${long ? "Long" : "Short"} ${n} ${sym}. Price ${up ? "rises" : "falls"} ${move}. P&L in $?`, a: Math.round(pnl * 100) / 100,
+        hint: `${sym} = $${fmt(mult)} per 1.00 move. Losses are negative.`, why: `${move} × $${fmt(mult)} × ${n} = $${fmt(Math.abs(pnl))}, ${pnl >= 0 ? "a gain" : "a loss"}` };
+    }
+    if (t === 2) return { q: `What is one tick worth on ${sym} (${name})? In $`, a: Math.round(tick * mult * 100) / 100, hint: `Tick size ${tick}, $${fmt(mult)} per 1.00 move.`, why: `${tick} × $${fmt(mult)} = $${fmt(tick * mult)}` };
+    if (t === 3) {
+      const stop = pick(moves), per = stop * mult;
+      const risk = Math.ceil(per * R(1, 6) * pick([1, 1.3, 1.6]) / 50) * 50;  // always room for at least one contract
+      const ans = Math.floor(risk / per + 1e-9);
+      return { q: `You'll risk $${fmt(risk)}. Stop is ${stop} away on ${sym}. Max whole contracts?`, a: ans, hint: `Risk per contract = stop × $${fmt(mult)}.`, why: `${stop} × $${fmt(mult)} = $${fmt(per)} per contract; $${fmt(risk)} ÷ $${fmt(per)} = ${fmt(risk / per)} → ${ans}` };
+    }
+    const entry = pick([2, 3, 4, 5]) * 10, stopD = pick([0.5, 1, 1.5, 2]), tgtD = stopD * pick([1.5, 2, 3]);
+    return { q: `Entry ${entry}.00, stop ${(entry - stopD).toFixed(2)}, target ${(entry + tgtD).toFixed(2)}. Reward:risk ratio?`, a: tgtD / stopD, hint: "Answer as a number, like 2 for 2:1.", why: `Reward ${tgtD} ÷ risk ${stopD} = ${fmt(tgtD / stopD)}` };
+  },
+  prob() {
+    const t = R(1, 6);
+    if (t === 1) { const n = R(2, 5); return { q: `Chance of ${n} heads in a row: 1 in ___?`, a: 2 ** n, hint: "Answer the ___ number.", why: `(1/2)^${n} = 1/${2 ** n}` }; }
+    if (t === 2) { const s = pick([[2, 36], [3, 18], [4, 12], [5, 9], [6, 7.2], [7, 6], [11, 18], [12, 36]]); return { q: `Two dice: chance the sum is ${s[0]}: 1 in ___?`, a: s[1], hint: "36 equally likely outcomes.", why: `${36 / s[1]} of 36 ways → 1 in ${fmt(s[1])}` }; }
+    if (t === 3) { const c = pick([["an ace", 13], ["a heart", 4], ["a face card (J, Q, K)", 52 / 12], ["a red card", 2]]); return { q: `Draw one card from a deck. Chance of ${c[0]}: 1 in ___?`, a: Math.round(c[1] * 100) / 100, hint: "52 cards. Round to 2 decimals if needed.", why: `1 in ${fmt(Math.round(c[1] * 100) / 100)}` }; }
+    if (t === 4) { const p = pick([40, 50, 60]), w = pick([30, 50, 100]), l = pick([20, 40, 60]);
+      const ev = (p / 100) * w - (1 - p / 100) * l; return { q: `${p}% chance to win $${w}, otherwise lose $${l}. Expected value in $?`, a: Math.round(ev * 100) / 100, hint: "EV = P(win) × win − P(lose) × loss.", why: `${p / 100} × ${w} − ${(1 - p / 100).toFixed(1)} × ${l} = ${fmt(ev)}` }; }
+    if (t === 5) { const w = pick([40, 45, 50, 55, 60]), aw = pick([200, 300, 400]), al = pick([100, 150, 200, 250]);
+      const e = (w / 100) * aw - (1 - w / 100) * al; return { q: `Win rate ${w}%, avg win $${aw}, avg loss $${al}. Expectancy per trade in $?`, a: Math.round(e * 100) / 100, hint: "Win rate × avg win − loss rate × avg loss.", why: `${w / 100} × ${aw} − ${((100 - w) / 100).toFixed(2)} × ${al} = ${fmt(e)}` }; }
+    const p = pick([10, 20, 25, 50]); return { q: `Each trade has a ${p}% chance of a loss. Chance of 2 losses in a row, in %?`, a: p * p / 100, hint: "Multiply the probabilities.", why: `${p / 100} × ${p / 100} = ${fmt(p * p / 10000)} = ${fmt(p * p / 100)}%` };
+  },
+};
+GEN.mixed = () => GEN[pick(["arith", "pnl", "prob"])]();
+const MODES = [["mixed", "Mixed", "A bit of everything"], ["arith", "Mental math", "×, ÷, %, decimals"], ["pnl", "Futures P&L", "Ticks, P&L, sizing"], ["prob", "Probability", "Odds, EV, expectancy"]];
+
+// ---------- state ----------
+let mode = "mixed", S = null;
+const qm = new URLSearchParams(location.search).get("mode");
+if (MODES.some((m) => m[0] === qm)) mode = qm;
+$("modes").innerHTML = MODES.map(([k, n, d]) => `<button class="mode${k === mode ? " on" : ""}" data-k="${k}"><b>${n}</b><span>${d}</span></button>`).join("");
+$("modes").querySelectorAll(".mode").forEach((b) => b.onclick = () => { mode = b.dataset.k; $("modes").querySelectorAll(".mode").forEach((x) => x.classList.toggle("on", x === b)); });
+
+function show(id) { ["home", "play", "done"].forEach((s) => $(s).hidden = s !== id); }
+function start() {
+  const len = +$("len").value;
+  S = { mode, len, score: 0, streak: 0, best: 0, asked: 0, right: 0, misses: [], t0: Date.now(), end: len ? Date.now() + len * 1000 : null, cur: null, qStart: 0, times: [] };
+  $("h-mode").textContent = MODES.find((m) => m[0] === mode)[1];
+  $("h-score").textContent = 0; $("h-streak").textContent = 0; $("fb").textContent = ""; $("fb").className = "fb";
+  show("play"); next(); tick();
+}
+function next() {
+  S.cur = GEN[S.mode](); S.qStart = Date.now(); S.asked++;
+  $("q").textContent = S.cur.q; $("hint").textContent = S.cur.hint || ""; $("a").value = ""; $("a").focus();
+  if (!S.len) $("h-left").textContent = `Question ${S.asked} of 20`;
+}
+function tick() {
+  if (!S || $("play").hidden) return;
+  if (S.end) {
+    const left = Math.max(0, S.end - Date.now());
+    $("h-left").textContent = `${Math.ceil(left / 1000)}s`; $("bar").style.width = (left / (S.len * 1000) * 100) + "%";
+    if (left <= 0) return finish();
+  } else $("bar").style.width = ((20 - S.asked + 1) / 20 * 100) + "%";
+  requestAnimationFrame(tick);
+}
+function check(raw) {
+  const v = parseFloat(String(raw).replace(/[$,%\s]/g, "").replace("−", "-"));
+  if (isNaN(v)) return null;
+  return Math.abs(v - S.cur.a) <= Math.max(0.011, Math.abs(S.cur.a) * 0.001);
+}
+$("af").onsubmit = (e) => {
+  e.preventDefault();
+  const ok = check($("a").value);
+  if (ok === null) { $("fb").className = "fb no"; $("fb").textContent = "Type a number."; return; }
+  S.times.push((Date.now() - S.qStart) / 1000);
+  if (ok) { S.score++; S.right++; S.streak++; S.best = Math.max(S.best, S.streak); $("fb").className = "fb ok"; $("fb").innerHTML = `Correct.`; }
+  else { S.streak = 0; S.misses.push({ q: S.cur.q, a: S.cur.a, you: $("a").value, why: S.cur.why }); $("fb").className = "fb no";
+    $("fb").innerHTML = `Not quite: the answer is <b>${fmt(S.cur.a)}</b>.<span class="why">${S.cur.why}</span>`; }
+  $("h-score").textContent = S.score; $("h-streak").textContent = S.streak;
+  if (!S.len && S.asked >= 20) return setTimeout(finish, ok ? 300 : 1400);
+  setTimeout(next, ok ? 150 : 1400);
+};
+$("skip").onclick = () => { S.misses.push({ q: S.cur.q, a: S.cur.a, you: "(skipped)", why: S.cur.why }); S.streak = 0; $("h-streak").textContent = 0;
+  if (!S.len && S.asked >= 20) return finish(); next(); };
+$("quit").onclick = () => finish();
+function finish() {
+  if (!S || $("play").hidden) return;
+  const answered = S.times.length, acc = answered ? S.right / answered : 0, spd = answered ? S.times.reduce((a, b) => a + b, 0) / answered : 0;
+  const rec = { date: new Date().toISOString(), mode: S.mode, len: S.len, score: S.score, answered, acc, spd, best: S.best };
+  const h = load(); const prevBest = Math.max(0, ...h.filter((x) => x.mode === S.mode && x.len === S.len).map((x) => x.score));
+  h.push(rec); save(h);
+  $("d-title").textContent = S.score > prevBest && h.length > 1 ? `New best: ${S.score}` : `Score: ${S.score}`;
+  $("d-sub").textContent = `${MODES.find((m) => m[0] === S.mode)[1]} · ${S.len ? S.len + " seconds" : "20 questions"}${prevBest ? ` · previous best ${prevBest}` : ""}`;
+  $("d-stats").innerHTML = statTiles([["Correct", S.right], ["Accuracy", Math.round(acc * 100) + "%"], ["Avg time", spd.toFixed(1) + "s"], ["Best streak", S.best]]);
+  $("d-miss").innerHTML = S.misses.length ? S.misses.map((m) => `<li>${m.q}<br><span class="a">${fmt(m.a)}</span> <span class="note">· you: ${String(m.you).replace(/</g, "&lt;")} · ${m.why}</span></li>`).join("") : "<li>No misses. Clean run.</li>";
+  S = null; show("done");
+}
+const statTiles = (arr) => arr.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
+
+// ---------- progress ----------
+function drawHome() {
+  const h = load();
+  const days = new Set(h.map((x) => x.date.slice(0, 10)));
+  let streak = 0; const d = new Date();
+  for (;;) { const k = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); if (days.has(k)) { streak++; d.setDate(d.getDate() - 1); } else break; }
+  const timed = h.filter((x) => x.len === 60);
+  const best = timed.length ? Math.max(...timed.map((x) => x.score)) : null;
+  const acc = h.length ? h.slice(-10).reduce((a, x) => a + x.acc, 0) / Math.min(10, h.length) : null;
+  $("stats").innerHTML = statTiles([["Sessions", h.length], ["Days in a row", streak], ["Best 60-sec score", best ?? "–"], ["Recent accuracy", acc == null ? "–" : Math.round(acc * 100) + "%"]]);
+  $("hist").innerHTML = h.length ? `<thead><tr><th>When</th><th>Drill</th><th class="n">Score</th><th class="n">Accuracy</th><th class="n">Avg time</th></tr></thead><tbody>` +
+    h.slice(-12).reverse().map((x) => `<tr><td>${new Date(x.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</td><td>${MODES.find((m) => m[0] === x.mode)[1]}${x.len ? ` · ${x.len}s` : " · 20q"}</td><td class="n">${x.score}</td><td class="n">${Math.round(x.acc * 100)}%</td><td class="n">${x.spd.toFixed(1)}s</td></tr>`).join("") + "</tbody>"
+    : `<tbody><tr><td class="empty">No sessions yet. Start with a 60-second Mixed drill.</td></tr></tbody>`;
+  drawChart(timed.slice(-30));
+}
+function drawChart(rows) {
+  const el = $("chart");
+  if (rows.length < 2) { el.innerHTML = `<p class="note">Your 60-second scores will chart here after two sessions.</p>`; return; }
+  const W = Math.max(300, el.clientWidth || 800), H = 180, L = 34, Rr = 10, T = 10, B = 24;
+  const vals = rows.map((r) => r.score), hi = Math.max(...vals) + 1;
+  const X = (i) => L + i / (rows.length - 1) * (W - L - Rr), Y = (v) => T + (1 - v / hi) * (H - T - B);
+  const p = rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(r.score).toFixed(1)}`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="60-second scores over time">
+    ${[0, Math.round(hi / 2), hi].map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join("")}
+    <path d="${p}" class="ln"/>${rows.map((r, i) => `<circle cx="${X(i)}" cy="${Y(r.score)}" r="3" class="pt"/>`).join("")}
+    <text x="${L}" y="${H - 6}" class="ax">60-second scores, oldest → newest</text></svg>`;
+}
+$("start").onclick = start; $("again").onclick = start; $("home-btn").onclick = () => { drawHome(); show("home"); };
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && !$("home").hidden) start(); });
+drawHome();
+</script>
+</body>
+</html>

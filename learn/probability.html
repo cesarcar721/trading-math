@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability & expected value · Trading Math</title>
+<meta name="description" content="Odds, streaks, expected value and trade expectancy, explained with examples.">
+<meta property="og:title" content="Probability & expected value · Trading Math">
+<meta property="og:description" content="Odds, streaks, expected value and trade expectancy, explained with examples.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="../index.html">Trading Math <span>· free practice</span></a>
+<nav><a href="../index.html#lessons" aria-current="page">Lessons</a><a href="../practice.html">Practice</a><a href="../index.html#specs">Contract specs</a></nav></div></header>
+<main class="wrap narrow">
+  <p class="eyebrow">Lesson 3 · about 10 minutes</p>
+  <h1>Probability &amp; expected value</h1>
+  <p class="lede">Trading is making decisions under uncertainty. Probability tells you how likely something is; expected value tells you whether a bet is worth taking.</p>
+
+  <h2>Probability as "1 in N"</h2>
+  <p>A probability is favorable outcomes ÷ all possible outcomes. Saying it as "1 in N" is often easiest.</p>
+  <div class="example"><b>Drawing an ace</b>: 4 aces in 52 cards = 4/52 = 1/13, or <b>1 in 13</b>.<br>
+  <b>Two dice summing to 7</b>: there are 36 combinations and 6 of them make 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), so 6/36 = <b>1 in 6</b>.</div>
+
+  <h2>Independent events multiply</h2>
+  <p>If one outcome doesn't affect the other, the chance of both is the product.</p>
+  <div class="example"><b>Three heads in a row</b>: ½ × ½ × ½ = ⅛, or <b>1 in 8</b>.<br>
+  <b>Two losing trades in a row</b> when each loses 40% of the time: 0.4 × 0.4 = 0.16 = <b>16%</b>.</div>
+  <p><b>Why it matters:</b> five losses in a row at a 50% win rate is only 3% on any given stretch, but over hundreds of trades it is almost certain to happen. Size your trades so that losing streaks can't knock you out.</p>
+
+  <h2>Expected value</h2>
+  <p>Expected value (EV) is the average result if you could take the same bet many times.</p>
+  <div class="formula">EV = (chance of win × amount won) − (chance of loss × amount lost)</div>
+  <div class="example"><b>Example:</b> 40% chance to win $100, 60% chance to lose $50. EV = 0.4 × 100 − 0.6 × 50 = 40 − 30 = <b>+$10</b> per bet. You lose more often than you win, but it's still a good bet.</div>
+
+  <h2>Trade expectancy</h2>
+  <p>Apply the same idea to your own trading record:</p>
+  <div class="formula">Expectancy = win rate × average win − loss rate × average loss</div>
+  <div class="example"><b>Example:</b> you win 45% of trades, average win $300, average loss $200. Expectancy = 0.45 × 300 − 0.55 × 200 = 135 − 110 = <b>+$25 per trade</b>.</div>
+  <p>A low win rate can still be profitable if wins are bigger than losses, and a high win rate can lose money if one loss wipes out many wins. That's why traders track both numbers.</p>
+
+  <div class="practice"><b>Practice this lesson</b><a class="btn primary" href="../practice.html?mode=prob">Probability drill →</a></div>
+</main>
+<footer class="foot"><div class="in">Free and independent. Built by Cesar Carachure. Educational only, not investment advice. Contract specifications change; always confirm with the exchange before trading.</div></footer>
+</body>
+</html>
