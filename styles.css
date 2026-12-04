@@ -61,3 +61,6 @@ body { background: #fff; }
   .top .brand span { display: none; }
   .top nav a { white-space: nowrap; font-size: 13px !important; margin-left: 14px !important; }
 }
+
+.top .brand { display: inline-flex; align-items: center; gap: 10px; }
+.top .brand .brand-mark { flex: none; }
